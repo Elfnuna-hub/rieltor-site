@@ -72,6 +72,12 @@
 		background-color: inherit;
 		font-size: $size-16;
 		font-weight: $fw-medium;
+		cursor: pointer;
+
+		&:hover {
+			transition: 0.3;
+			transform: translateY(-2px);
+		}
 	}
 
 	.achivment-block {

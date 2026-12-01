@@ -1,0 +1,163 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.footer {
+	.footer-main-container {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		color: $white;
+		padding-block: 15px;
+	}
+
+	h4 {
+		font-size: 20px;
+		font-weight: $fw-bold;
+		margin-bottom: 15px;
+	}
+	.footer-main {
+		position: relative;
+		background: $footer-gradient;
+		height: 200px;
+
+		// &::after {
+		// 	content: '';
+		// 	position: absolute;
+		// 	top: 0;
+		// 	left: 50%;
+		// 	transform: translate(-50%, 0);
+		// 	width: 1px;
+		// 	height: 100%;
+		// 	background-color: $light-gray;
+		// }
+
+		.footer-logo {
+			width: 130px;
+			height: 100px;
+		}
+
+		&-navigation {
+			display: flex;
+			gap: 70px;
+
+			.footer--page-navigation {
+				display: flex;
+				flex-direction: column;
+				.navigation {
+					display: flex;
+					flex-direction: column;
+
+					.navigation-list {
+						display: flex;
+						flex-direction: column;
+						gap: 10px;
+					}
+
+					.navigation-button {
+						@include navigation-text;
+						color: $white;
+						font-weight: $fw-medium;
+						padding: 0;
+						line-height: 1.2;
+
+						&::after {
+							background-color: $white;
+						}
+					}
+				}
+			}
+			.footer--real-estate {
+				.real-estate-list {
+					display: flex;
+					flex-direction: column;
+					gap: 10px;
+				}
+
+				.real-estate-button {
+					position: relative;
+					display: inline-block;
+					@include navigation-text;
+					color: $white;
+					font-weight: $fw-medium;
+					text-decoration: none;
+					cursor: pointer;
+					line-height: 1.2;
+
+					&::after {
+						content: '';
+						position: absolute;
+						bottom: -8px;
+						left: 50%;
+
+						width: 70px;
+						height: 2px;
+
+						transform: translateX(-50%) scaleX(0);
+						transform-origin: center;
+
+						transition: transform 0.25s ease;
+						pointer-events: none;
+					}
+
+					&:hover::after {
+						transform: translateX(-50%) scaleX(1);
+					}
+					color: $white;
+					&::after {
+						background-color: $white;
+					}
+				}
+			}
+		}
+
+		.footer--contacts {
+			flex-direction: column;
+
+			.socials {
+				gap: $main-gap;
+			}
+
+			.socials-link {
+				background: $white;
+
+				&-base-property {
+					background: $green-linear;
+				}
+			}
+
+			.phone-number {
+				&-svg {
+					background: $white;
+					mask: url('../../assets/svg/common/phone.svg') center / contain
+						no-repeat;
+					-webkit-mask: url('../../assets/svg/common/phone.svg') center /
+						contain no-repeat;
+				}
+
+				&-text {
+					color: $white;
+				}
+			}
+		}
+	}
+
+	.footer-bottom {
+		.fotter-bottom-container {
+			display: flex;
+			justify-content: space-between;
+		}
+		background-color: #043f34;
+		padding: 15px 0;
+
+		&-text {
+			display: flex;
+			justify-content: space-between;
+
+			span {
+				color: $white;
+				font-size: $size-14;
+				font-weight: $fw-medium;
+			}
+		}
+	}
+}

@@ -1,4 +1,5 @@
 @use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
 
 .header-text {
 	font-size: $size-16;
@@ -24,76 +25,44 @@
 		height: 80px;
 	}
 
-	.navigation {
+	.navigation--header {
 		.navigation-list {
-			display: flex;
-			align-items: center;
 			gap: 50px;
 		}
 
 		.navigation-item {
-			text-align: center;
+			color: $main-dark-green;
 		}
 
 		.navigation-button {
-			position: relative;
-			display: inline-block;
-			color: $main-dark-green;
-			// text-transform: uppercase; ??
-			background-color: inherit;
-			border: none;
-			cursor: pointer;
-
 			&::after {
-				content: '';
-				position: absolute;
-				bottom: -8px;
-				left: 50%;
-
-				width: 50px;
-				height: 2px;
-
 				background-color: $main-dark-green;
-
-				transform: translateX(-50%) scaleX(0);
-				transform-origin: center;
-
-				transition: transform 0.25s ease;
-				pointer-events: none;
-			}
-
-			&:hover::after {
-				transform: translateX(-50%) scaleX(1);
 			}
 		}
 	}
 
-	.contacts {
-		display: flex;
-		align-items: center;
-		justify-content: center;
+	.header--contacts {
 		gap: 55px;
-
-		.socials {
-			display: flex;
-			gap: $main-gap;
-		}
-
 		.socials-link {
-			display: flex;
-			align-items: center;
-			justify-content: center;
-			width: 42px;
-			height: 42px;
 			background: $green-linear;
-			border-radius: 50%;
+
+			&-base-property {
+				background: white;
+			}
+
+			&:hover {
+				@include green-hover;
+			}
 		}
 
 		.phone-number {
-			display: flex;
-			align-items: center;
-			gap: $main-gap;
-			text-decoration: none;
+			&-svg {
+				background: $green-linear;
+				mask: url('../../assets/svg/common/phone.svg') center / contain
+					no-repeat;
+				-webkit-mask: url('../../assets/svg/common/phone.svg') center / contain
+					no-repeat;
+			}
 		}
 	}
 

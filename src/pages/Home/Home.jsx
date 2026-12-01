@@ -1,19 +1,23 @@
+import Advantages from '@/components/Advantages/Advantages'
+import Consultation from '@/components/Consultation/Consultation'
+import Feedback from '@/components/Feedback/Feedback'
 import Header from '@/components/Header/Header'
 import Hero from '@/components/Hero/Hero'
-import Advantages from '@/components/Advantages/Advantages'
 import PopularProperties from '@/components/PopularProperties/PopularProperties'
-import Feedback from '@/components/Feedback/Feedback'
-import Consultation from '@/components/Consultation/Consultation'
+import Footer from '@/components/Footer/Footer'
 
 function Home() {
 	return (
 		<>
 			<Header />
-			<Hero />
-			<Advantages />
-			<PopularProperties />
-			<Feedback />
-			<Consultation />
+			<main>
+				<Hero />
+				<Advantages />
+				<PopularProperties />
+				<Feedback />
+				<Consultation />
+			</main>
+			<Footer />
 		</>
 	)
 }

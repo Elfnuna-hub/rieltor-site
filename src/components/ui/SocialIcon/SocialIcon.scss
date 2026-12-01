@@ -1,0 +1,27 @@
+.socials-link {
+	&-base-property {
+		width: 24px;
+		height: 24px;
+	}
+
+	&-telegram {
+		mask: url('../../../assets/svg/contacts/telegram.svg') center / contain
+			no-repeat;
+		-webkit-mask: url('../../../assets/svg/contacts/telegram.svg') center /
+			contain no-repeat;
+	}
+
+	&-viber {
+		mask: url('../../../assets/svg/contacts/viber.svg') center / contain
+			no-repeat;
+		-webkit-mask: url('../../../assets/svg/contacts/viber.svg') center / contain
+			no-repeat;
+	}
+
+	&-tiktok {
+		mask: url('../../../assets/svg/contacts/tiktok.svg') center / contain
+			no-repeat;
+		-webkit-mask: url('../../../assets/svg/contacts/tiktok.svg') center /
+			contain no-repeat;
+	}
+}

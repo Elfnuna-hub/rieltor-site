@@ -10,6 +10,12 @@ $green-linear: linear-gradient(
 	#00633c 50%,
 	#039154 100%
 );
+$green-linear-hover: linear-gradient(
+	to bottom,
+	#01452b 0%,
+	#005533 50%,
+	#027746 100%
+);
 $light-green-linear: linear-gradient(
 	to bottom,
 	rgb(19, 107, 83, 0.65) 0%,
@@ -17,6 +23,12 @@ $light-green-linear: linear-gradient(
 	rgb(19, 107, 83, 0.82) 100%
 );
 
+$footer-gradient: linear-gradient(
+  to top,
+  #064638 0%,
+  #075C45 48%,
+  #147653 100%
+);
 
 $dark-gray: #6d6d6d;
 $light-gray: rgb(109, 109, 109, 0.7);
@@ -33,7 +45,6 @@ $size-26: 26px;
 $size-28: 28px;
 $size-30: 30px;
 $size-32: 32px;
-
 
 $fw-bold: 700;
 $fw-semibold: 600;

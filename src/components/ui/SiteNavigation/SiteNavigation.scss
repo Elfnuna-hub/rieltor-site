@@ -1,0 +1,40 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.navigation-list {
+	display: flex;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.navigation-button {
+	position: relative;
+	display: inline-block;
+	font-family: 'Manrope', sans-serif;
+	@include navigation-text;
+	font-weight: $fw-bold;
+	background-color: inherit;
+	border: none;
+	cursor: pointer;
+
+	&::after {
+		content: '';
+		position: absolute;
+		bottom: -8px;
+		left: 50%;
+
+		width: 50px;
+		height: 2px;
+
+		transform: translateX(-50%) scaleX(0);
+		transform-origin: center;
+
+		transition: transform 0.25s ease;
+		pointer-events: none;
+	}
+
+	&:hover::after {
+		transform: translateX(-50%) scaleX(1);
+	}
+}
