@@ -10,9 +10,9 @@ function Advantages() {
 		<section className="advantages">
 			<div className="container advantages-container">
 				<div className="advantages-info">
-					<h3 className="advantages-title">Чому обирають саме нас?</h3>
-					<span className="advantages-subtitle">
-						Ми робимо, для вас, процес купівлі, продажу та оренди <br />
+					<h3 className="advantages-info-title">Чому обирають саме нас?</h3>
+					<span className="advantages-info-subtitle">
+						Ми робимо, для вас, процес купівлі, продажу та оренди
 						нерухомості простим, безпечним та комфортним.
 					</span>
 				</div>

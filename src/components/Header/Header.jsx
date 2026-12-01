@@ -11,7 +11,7 @@ function Header() {
 			<div className="container header-container">
 				<a
 					href="/"
-					className="rieltor-logo"
+					className="header-logo"
 				>
 					<img
 						src={logo}
@@ -19,19 +19,19 @@ function Header() {
 					/>
 				</a>
 
-				<SiteNavigation className="navigation--header" />
+				<SiteNavigation className="header--navigation" />
 
 				<SiteContacts className="header--contacts" />
 
-				<button className="selected">
+				<button className="header-favorite">
 					<img
 						src={heart}
 						alt="heart"
-						className="selected-svg header-svg"
+						className="header-favotite-svg header-svg"
 					/>
-					<span className="selected-text header-text">Обране</span>
-					<div className="selected-count">
-						<span className="selected-count-text header-text">0</span>
+					<span className="header-favorite-text header-text">Обране</span>
+					<div className="header-favorite-count">
+						<span className="header-favorite-count--text header-text">0</span>
 					</div>
 				</button>
 			</div>

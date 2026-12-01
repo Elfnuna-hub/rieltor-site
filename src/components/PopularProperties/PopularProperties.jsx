@@ -11,8 +11,10 @@ function PopularProperties() {
 				<div className="real-estate">
 					<div className="real-estate-info">
 						<div className="real-estate-info-text">
-							<h2>Популярні об'єкти</h2>
-							<span>Найкращі пропозиції для вас</span>
+							<h2 className="real-estate-title">Популярні об'єкти</h2>
+							<span className="real-estate-subtitle">
+								Найкращі пропозиції для вас
+							</span>
 						</div>
 						<GreenButton>Переглянути всі об'єкти</GreenButton>
 					</div>
@@ -27,8 +29,10 @@ function PopularProperties() {
 				<div className="real-estate-sidebar">
 					<div className="sell-property">
 						<div className="sell-property-text">
-							<h3>Хочете продати свою нерухомість?</h3>
-							<span>
+							<h3 className="sell-property-title">
+								Хочете продати свою нерухомість?
+							</h3>
+							<span className="sell-property-subtitle">
 								Рієлтор знайде покупця та організує продаж від початку до угоди
 							</span>
 						</div>
@@ -45,12 +49,17 @@ function PopularProperties() {
 							<img
 								src={geoLocation}
 								alt="geo"
+								className="map-property-icon"
 							/>
-							<h4>Знайдіть нерухомість на карті</h4>
-							<span>Переглядайте об'єкти за розташуванням</span>
+							<h4 className="map-property-title">
+								Знайдіть нерухомість на карті
+							</h4>
+							<span className="map-property-subtitle">
+								Переглядайте об'єкти за розташуванням
+							</span>
 							<a
 								href="/"
-								className="map-property-text-button"
+								className="map-property-button"
 							>
 								<span>Перейти до карти</span>
 								<svg

@@ -1,11 +1,11 @@
 import cardImage from '@/assets/jpg/cardImage.jpg'
 import geoLocation from '@/assets/svg/common/geoLocation.svg'
-import squareHouse from '@/assets/svg/propertyCard/squareHouse.svg'
-import countRooms from '@/assets/svg/propertyCard/countRooms.svg'
-import squareLand from '@/assets/svg/propertyCard/squareLand.svg'
-import countPhoto from '@/assets/svg/propertyCard/countPhoto.svg'
-import arrowRight from '@/assets/svg/propertyCard/arrowRight.svg'
 import heart from '@/assets/svg/common/heart.svg'
+import arrowRight from '@/assets/svg/propertyCard/arrowRight.svg'
+import countPhoto from '@/assets/svg/propertyCard/countPhoto.svg'
+import countRooms from '@/assets/svg/propertyCard/countRooms.svg'
+import squareHouse from '@/assets/svg/propertyCard/squareHouse.svg'
+import squareLand from '@/assets/svg/propertyCard/squareLand.svg'
 import './PropertyCard.scss'
 
 function PropertyCard() {
@@ -16,29 +16,21 @@ function PropertyCard() {
 					<img
 						src={cardImage}
 						alt="#"
+						className="property-gallery-main-image"
 					/>
 					<button className="property-gallery-main--selected">
-						<img src={heart} alt="#" />
+						<img src={heart} />
 					</button>
 				</div>
 				<ul className="property-gallery-thumbnails">
 					<li className="property-gallery-thumbnail">
-						<img
-							src={cardImage}
-							alt="#"
-						/>
+						<img src={cardImage} />
 					</li>
 					<li className="property-gallery-thumbnail">
-						<img
-							src={cardImage}
-							alt="#"
-						/>
+						<img src={cardImage} />
 					</li>
 					<li className="property-gallery-thumbnail">
-						<img
-							src={cardImage}
-							alt="#"
-						/>
+						<img src={cardImage} />
 					</li>
 					<li className="property-gallery-thumbnail property-gallery-thumbnail--overlay">
 						<img
@@ -92,10 +84,10 @@ function PropertyCard() {
 				</ul>
 
 				<div className="property-footer">
-					<span className='property-footer-price'>120 000$</span>
+					<span className="property-footer-price">120 000$</span>
 					<a className="property-footer-button">
 						Детальніше
-						<img src={arrowRight} alt=">" />
+						<img src={arrowRight} />
 					</a>
 				</div>
 			</div>

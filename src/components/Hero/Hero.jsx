@@ -1,6 +1,6 @@
 import heroRieltor from '@/assets/jpg/heroRieltor.png'
-import calendar from '@/assets/svg/hero/calendar.svg'
 import human from '@/assets/svg/common/human.svg'
+import calendar from '@/assets/svg/hero/calendar.svg'
 import prize from '@/assets/svg/hero/prize.svg'
 import GreenButton from '@/components/ui/GreenButton/GreenButton'
 import './Hero.scss'
@@ -15,51 +15,53 @@ function Hero() {
 							Нерухомість Полтавської області
 						</span>
 						<h1 className="info-block-title">
-							Знайдіть свій ідеальний <br />
-							дім на <span>Полтавщині</span>
+							Знайдіть свій ідеальний дім на <span>Полтавщині</span>
 						</h1>
-						<div className="info-block-subtitle">
-							Квартири, будинки, котеджі, земельні ділянки <br />
-							та комерційна нерухомість — усе в одному місці
-						</div>
+						<p className="info-block-subtitle">
+							Квартири, будинки, котеджі, земельні ділянки та комерційна
+							нерухомість — усе в одному місці
+						</p>
 					</div>
 					<div className="info-block-buttons">
 						<GreenButton>Відкрити каталог</GreenButton>
-						<button className="salary-button">Продати нерухомість</button>
+						<button className="sell-property-button">
+							Продати нерухомість
+						</button>
 					</div>
 					<div className="achivment-block">
 						<ul className="achivment-list">
-							<li className="achivment-item">
+							<li className="achivment-list-item">
 								<img
 									src={human}
 									alt="#"
 								/>
-								<span className="achivment-text">
-									<span>1000+</span>
-									<br />
-									задоволених клієнтів
+								<span className="achivment-list-item-text">
+									<span className="achivment-value">1000+</span>
+									<span className="achivment-description">
+										задоволених клієнтів
+									</span>
 								</span>
 							</li>
-							<li className="achivment-item">
+							<li className="achivment-list-item">
 								<img
 									src={prize}
 									alt="#"
 								/>
-								<span className="achivment-text">
-									<span>500+</span>
-									<br />
-									успішних угод
+								<span className="achivment-list-item-text">
+									<span className="achivment-value">500+</span>
+									<span className="achivment-description">успішних угод</span>
 								</span>
 							</li>
-							<li className="achivment-item">
+							<li className="achivment-list-item">
 								<img
 									src={calendar}
 									alt="#"
 								/>
-								<span className="achivment-text">
-									<span>5 років</span>
-									<br />
-									на ринку нерухомості
+								<span className="achivment-list-item-text">
+									<span className="achivment-value">5 років</span>
+									<span className="achivment-description">
+										на ринку нерухомості
+									</span>
 								</span>
 							</li>
 						</ul>
@@ -69,17 +71,16 @@ function Hero() {
 					<img
 						src={heroRieltor}
 						alt="#"
-						className="rieltor-img"
+						className="rieltor-block-img"
 					/>
 					<div className="rieltor-block-insert">
-						<div className="rieltor-block-text">
+						<div className="rieltor-block-insert-text">
 							<div className="rieltor-title">
 								<span className="rieltor-name">Юрій Бражненко</span>
 								<span className="rieltor-subtitle">Рієлтор</span>
 							</div>
 							<span className="rieltor-block-subtitle">
-								Допоможу знайти нерухомість, <br />
-								яка вам підходить.
+								Допоможу знайти нерухомість, яка вам підходить.
 							</span>
 						</div>
 					</div>

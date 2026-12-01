@@ -13,11 +13,11 @@
 		content: '';
 		position: absolute;
 		inset: 0;
-		box-shadow: inset 0 500px rgb(0, 0, 0, 0.5);
+		background: rgba(0, 0, 0, 0.5);
 		z-index: -1;
 	}
 
-	.hero-container {
+	&-container {
 		height: 500px;
 	}
 
@@ -25,58 +25,61 @@
 		padding-top: 70px;
 		width: auto;
 		max-width: 625px;
-	}
 
-	.info-block-text {
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
-	}
-
-	.info-block-suptitle {
-		font-size: 20px;
-		font-weight: $fw-medium;
-		text-transform: uppercase;
-		line-height: 1.27;
-		transform: translateX(2px);
-	}
-
-	.info-block-title {
-		font-size: 52px;
-		font-weight: $fw-bold;
-		line-height: 1.1;
-
-		span {
-			color: #00a060;
+		&-text {
+			display: flex;
+			flex-direction: column;
+			gap: 5px;
 		}
-	}
 
-	.info-block-subtitle {
-		font-size: 20px;
-		line-height: 1.27;
-		padding-top: 10px;
-	}
+		&-suptitle {
+			font-size: 20px;
+			font-weight: $fw-medium;
+			text-transform: uppercase;
+			line-height: 1.27;
+			transform: translateX(2px);
+		}
 
-	.info-block-buttons {
-		display: flex;
-		gap: 25px;
-		padding-top: 26px;
-		max-width: 511px;
-	}
+		&-title {
+			font-size: 52px;
+			font-weight: $fw-bold;
+			line-height: 1.1;
 
-	.salary-button {
-		color: $white;
-		padding: 16px 25px;
-		border: 2px solid $white;
-		border-radius: $border-radius;
-		background-color: inherit;
-		font-size: $size-16;
-		font-weight: $fw-medium;
-		cursor: pointer;
+			span {
+				color: #00a060;
+			}
+		}
 
-		&:hover {
-			transition: 0.3;
-			transform: translateY(-2px);
+		&-subtitle {
+			font-size: 20px;
+			line-height: 1.27;
+			padding-top: 10px;
+			max-width: 550px;
+		}
+
+		&-buttons {
+			display: flex;
+			gap: 25px;
+			padding-top: 26px;
+			max-width: 511px;
+
+			.sell-property-button {
+				position: relative;
+				top: 0;
+				color: $white;
+				padding: 16px 25px;
+				border: 2px solid $white;
+				border-radius: $border-radius;
+				background-color: inherit;
+				font-size: $size-16;
+				font-weight: $fw-medium;
+				cursor: pointer;
+				transition: transform 0.3s ease;
+
+				&:hover {
+					top: -2px;
+				}
+			}
 		}
 	}
 
@@ -90,35 +93,39 @@
 		align-items: center;
 		justify-content: space-between;
 		max-width: 560px;
-	}
 
-	.achivment-item {
-		position: relative;
-		display: flex;
-		align-items: center;
-		gap: $main-gap;
+		&-item {
+			position: relative;
+			display: flex;
+			align-items: center;
+			gap: $main-gap;
 
-		&:not(:last-child)::after {
-			content: '';
-			position: absolute;
-			top: 0;
-			right: -20px;
-			width: 2px;
-			height: 37px;
-			background-color: $white;
-			opacity: 0.7;
-			border-radius: 1px;
+			&:not(:last-child)::after {
+				content: '';
+				position: absolute;
+				top: 0;
+				right: -20px;
+				width: 2px;
+				height: 37px;
+				background-color: $white;
+				opacity: 0.7;
+				border-radius: 1px;
+			}
 		}
-	}
 
-	.achivment-text {
-		font-size: 12px;
-		font-weight: $fw-medium;
-		line-height: 1.15;
+		&-item-text {
+			display: flex;
+			flex-direction: column;
+			.achivment-value {
+				font-size: 20px;
+				font-weight: $fw-bold;
+			}
 
-		span {
-			font-size: 20px;
-			font-weight: $fw-bold;
+			.achivment-description {
+				font-size: 12px;
+				font-weight: $fw-medium;
+				line-height: 1.15;
+			}
 		}
 	}
 
@@ -126,70 +133,68 @@
 		position: absolute;
 		top: 25px;
 		right: 48px;
-	}
 
-	.rieltor-img {
-		position: relative;
-		display: block;
-		width: 685px;
-		height: auto;
-	}
+		&-img {
+			position: relative;
+			display: block;
+			width: 685px;
+			height: auto;
+		}
 
-	.rieltor-block-insert {
-		position: absolute;
-		bottom: 134px;
-		left: 88px;
-		max-width: 250px;
-		height: 100px;
-		background: linear-gradient(
-			to right,
-			rgb(0, 0, 0, 0.5) 75%,
-			rgb(0, 0, 0, 0.1) 97%,
-			rgb(0, 0, 0, 0) 100%
-		);
-		border-radius: 10px;
-	}
-
-	.rieltor-block-text {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		padding-left: 35px;
-		padding-block: 7px;
-
-		&::before {
-			content: '';
+		&-insert {
 			position: absolute;
-			top: 8px;
-			left: 12px;
-			width: 5px;
-			height: 86px;
+			bottom: 134px;
+			left: 88px;
+			max-width: 250px;
+			height: 100px;
+			background: linear-gradient(
+				to right,
+				rgb(0, 0, 0, 0.5) 75%,
+				rgb(0, 0, 0, 0.1) 97%,
+				rgb(0, 0, 0, 0) 100%
+			);
 			border-radius: 10px;
-			background-color: #039154;
 		}
-	}
+		&-insert-text {
+			position: relative;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
+			padding-left: 35px;
+			padding-block: 7px;
 
-	.rieltor-title {
-		display: flex;
-		flex-direction: column;
-		gap: 5px;
+			&::before {
+				content: '';
+				position: absolute;
+				top: 8px;
+				left: 12px;
+				width: 5px;
+				height: 86px;
+				border-radius: 10px;
+				background-color: #039154;
+			}
+		}
+		.rieltor-title {
+			display: flex;
+			flex-direction: column;
+			gap: 5px;
 
-		.rieltor-name {
-			font-size: 22px;
+			.rieltor-name {
+				font-size: 22px;
+				font-weight: $fw-medium;
+			}
+
+			.rieltor-subtitle {
+				font-size: $size-16;
+				font-weight: $fw-medium;
+				color: #039154;
+			}
+		}
+
+		.rieltor-block-subtitle {
+			font-size: 14px;
 			font-weight: $fw-medium;
+			line-height: 1.2;
 		}
-
-		.rieltor-subtitle {
-			font-size: $size-16;
-			font-weight: $fw-medium;
-			color: #039154;
-		}
-	}
-
-	.rieltor-block-subtitle {
-		font-size: 14px;
-		font-weight: $fw-medium;
-		line-height: 1.2;
 	}
 }

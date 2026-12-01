@@ -12,8 +12,7 @@
 
 @mixin green-hover {
 	background: $green-linear-hover;
-	transition: 0.3;
-	transform: translateY(-2px);
+	top: -2px;
 };
 
 @mixin navigation-text {
