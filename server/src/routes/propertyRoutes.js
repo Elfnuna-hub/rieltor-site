@@ -1,7 +1,7 @@
 import express from 'express'
 import prisma from '../config/prisma.js'
 import validateProperty from '../middleware/validateProperty.js'
-
+import validateId from '../middleware/validateId.js'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
@@ -9,7 +9,7 @@ router.get('/', async (req, res) => {
 	res.json(properties)
 })
 
-router.get('/:id', async (req, res) => {
+router.get('/:id', validateId, async (req, res) => {
 	const property = await prisma.property.findUnique({
 		where: {
 			id: Number(req.params.id)
@@ -26,7 +26,7 @@ router.get('/:id', async (req, res) => {
 	res.json(property)
 })
 
-router.post('/', validateProperty, async (req, res) => {
+router.post('/', validateId, validateProperty, async (req, res) => {
 	const newProperty = await prisma.property.create({
 		data: {
 			title: req.body.title.trim(),
@@ -41,7 +41,7 @@ router.post('/', validateProperty, async (req, res) => {
 	res.status(201).json(newProperty)
 })
 
-router.patch('/:id', validateProperty, async (req, res) => {
+router.patch('/:id', validateId, validateProperty, async (req, res) => {
 	const { id } = req.params
 	const data = req.body
 
