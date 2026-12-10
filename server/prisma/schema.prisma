@@ -1,0 +1,21 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Property {
+  id    Int      @id @default(autoincrement())
+  title String
+  type  String   @db.VarChar(30)
+  price Decimal  @db.Decimal(12, 2)
+  area  Decimal? @db.Decimal(10, 2)
+  rooms Int?
+  city  String
+
+  @@map("properties")
+}

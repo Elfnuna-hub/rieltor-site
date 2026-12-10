@@ -1,0 +1,102 @@
+import express from 'express'
+import prisma from '../config/prisma.js'
+import validateProperty from '../middleware/validateProperty.js'
+
+const router = express.Router()
+
+router.get('/', async (req, res) => {
+	const properties = await prisma.property.findMany()
+	res.json(properties)
+})
+
+router.get('/:id', async (req, res) => {
+	const property = await prisma.property.findUnique({
+		where: {
+			id: Number(req.params.id)
+		}
+	})
+
+	if (!property) {
+		return res.status(404).json({
+			message: 'Id not found',
+			status: 'error'
+		})
+	}
+
+	res.json(property)
+})
+
+router.post('/', validateProperty, async (req, res) => {
+	const newProperty = await prisma.property.create({
+		data: {
+			title: req.body.title.trim(),
+			type: req.body.type,
+			price: req.body.price,
+			area: req.body.area,
+			rooms: req.body.rooms,
+			city: req.body.city.trim()
+		}
+	})
+
+	res.status(201).json(newProperty)
+})
+
+router.patch('/:id', validateProperty, async (req, res) => {
+	const { id } = req.params
+	const data = req.body
+
+	const updateData = {
+		...data,
+		...(typeof data.title === 'string' && { title: data.title.trim() }),
+		...(typeof data.city === 'string' && { city: data.city.trim() })
+	}
+
+	try {
+		const updateProperty = await prisma.property.update({
+			where: {
+				id: Number(id)
+			},
+			data: updateData,
+		})
+
+		res.json(updateProperty)
+	} catch (error) {
+		if (error.code === 'P2025') {
+			return res.status(404).json({
+				message: 'ID not found',
+				status: 'error'
+			})
+		}
+
+		throw error
+	}
+})
+
+router.delete('/:id', async (req, res) => {
+	const { id } = req.params
+
+	try {
+		const deleteProperty = await prisma.property.delete({
+			where: {
+				id: Number(id)
+			}
+		})
+
+		res.json({
+			message: 'Property deleted successfully',
+			status: 'success',
+			property: deleteProperty
+		})
+	} catch (error) {
+		if (error.code === 'P2025') {
+			return res.status(404).json({
+				message: 'Id not found',
+				status: 'error'
+			})
+		}
+
+		throw error
+	}
+})
+
+export default router
