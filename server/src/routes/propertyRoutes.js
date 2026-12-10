@@ -1,7 +1,7 @@
 import express from 'express'
 import prisma from '../config/prisma.js'
-import validateProperty from '../middleware/validateProperty.js'
 import validateId from '../middleware/validateId.js'
+import validateProperty from '../middleware/validateProperty.js'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
@@ -56,7 +56,7 @@ router.patch('/:id', validateId, validateProperty, async (req, res) => {
 			where: {
 				id: Number(id)
 			},
-			data: updateData,
+			data: updateData
 		})
 
 		res.json(updateProperty)

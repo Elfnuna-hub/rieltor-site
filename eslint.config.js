@@ -19,6 +19,12 @@ export default defineConfig([
 				...globals.node
 			},
 			parserOptions: { ecmaFeatures: { jsx: true } }
-		}
+		},
+		'no-unused-vars': [
+			'error',
+			{
+				argsIgnorePattern: '^_'
+			}
+		]
 	}
 ])
