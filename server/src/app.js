@@ -1,5 +1,6 @@
 import express from 'express'
-import propertyRoutes from './routes/propertyRoutes.js';
+import errorHandler from './middleware/errorHandler.js'
+import propertyRoutes from './routes/propertyRoutes.js'
 
 const app = express()
 app.use(express.json())
@@ -12,5 +13,7 @@ app.get('/', (req, res) => {
 		project: 'Rieltor Myrhorod'
 	})
 })
+
+app.use(errorHandler)
 
 export default app
