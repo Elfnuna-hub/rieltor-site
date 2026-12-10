@@ -5,7 +5,41 @@ import validateProperty from '../middleware/validateProperty.js'
 const router = express.Router()
 
 router.get('/', async (req, res) => {
-	const properties = await prisma.property.findMany()
+	const {
+		city,
+		type,
+		minRooms,
+		maxRooms,
+		minPrice,
+		maxPrice,
+		minArea,
+		maxArea
+	} = req.query
+
+	const properties = await prisma.property.findMany({
+		where: {
+			...(city && { city }),
+			...(type && { type }),
+			...((minRooms || maxRooms) && {
+				rooms: {
+					...(minRooms && { gte: Number(minRooms) }),
+					...(maxRooms && { lte: Number(maxRooms) })
+				}
+			}),
+			...((minPrice || maxPrice) && {
+				price: {
+					...(minPrice && { gte: Number(minPrice) }),
+					...(maxPrice && { lte: Number(maxPrice) })
+				}
+			}),
+			...((minArea || maxArea) && {
+				area: {
+					...(minArea && { gte: Number(minArea) }),
+					...(maxArea && { lte: Number(maxArea) })
+				}
+			})
+		}
+	})
 	res.json(properties)
 })
 
