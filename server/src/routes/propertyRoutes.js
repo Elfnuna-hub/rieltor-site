@@ -2,9 +2,10 @@ import express from 'express'
 import prisma from '../config/prisma.js'
 import validateId from '../middleware/validateId.js'
 import validateProperty from '../middleware/validateProperty.js'
+import validatePropertyQuery from '../middleware/validatePropertyQuery.js'
 const router = express.Router()
 
-router.get('/', async (req, res) => {
+router.get('/', validatePropertyQuery, async (req, res) => {
 	const {
 		city,
 		type,
@@ -13,7 +14,8 @@ router.get('/', async (req, res) => {
 		minPrice,
 		maxPrice,
 		minArea,
-		maxArea
+		maxArea, 
+		sort
 	} = req.query
 
 	const properties = await prisma.property.findMany({
@@ -38,7 +40,12 @@ router.get('/', async (req, res) => {
 					...(maxArea && { lte: Number(maxArea) })
 				}
 			})
-		}
+		},
+		...(sort && {
+			orderBy: {
+				price: sort === 'price_asc' ? 'asc' : 'desc'
+			}
+		})
 	})
 	res.json(properties)
 })
