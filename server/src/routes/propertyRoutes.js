@@ -6,38 +6,52 @@ import validatePropertyQuery from '../middleware/validatePropertyQuery.js'
 const router = express.Router()
 
 router.get('/', validatePropertyQuery, async (req, res) => {
-	const {
-		city,
-		type,
-		minRooms,
-		maxRooms,
-		minPrice,
-		maxPrice,
-		minArea,
-		maxArea, 
-		sort
-	} = req.query
+	const { city, type, rooms, minPrice, maxPrice, minArea, maxArea, sort } =
+		req.query
+
+	const roomConditions = []
+
+	if (rooms !== undefined) {
+		const selectedRooms = rooms.split(',')
+
+		const exactRooms = selectedRooms
+			.filter(room => room !== '4plus')
+			.map(Number)
+
+		if (exactRooms.length > 0) {
+			roomConditions.push({
+				rooms: {
+					in: exactRooms
+				}
+			})
+		}
+
+		if (selectedRooms.includes('4plus')) {
+			roomConditions.push({
+				rooms: {
+					gte: 4
+				}
+			})
+		}
+	}
 
 	const properties = await prisma.property.findMany({
 		where: {
 			...(city && { city }),
 			...(type && { type }),
-			...((minRooms || maxRooms) && {
-				rooms: {
-					...(minRooms && { gte: Number(minRooms) }),
-					...(maxRooms && { lte: Number(maxRooms) })
-				}
+			...(roomConditions.length > 0 && {
+				OR: roomConditions
 			}),
-			...((minPrice || maxPrice) && {
+			...((minPrice !== undefined || maxPrice !== undefined) && {
 				price: {
-					...(minPrice && { gte: Number(minPrice) }),
-					...(maxPrice && { lte: Number(maxPrice) })
+					...(minPrice !== undefined && { gte: Number(minPrice) }),
+					...(maxPrice !== undefined && { lte: Number(maxPrice) })
 				}
 			}),
-			...((minArea || maxArea) && {
+			...((minArea !== undefined || maxArea !== undefined) && {
 				area: {
-					...(minArea && { gte: Number(minArea) }),
-					...(maxArea && { lte: Number(maxArea) })
+					...(minArea !== undefined && { gte: Number(minArea) }),
+					...(maxArea !== undefined && { lte: Number(maxArea) })
 				}
 			})
 		},
