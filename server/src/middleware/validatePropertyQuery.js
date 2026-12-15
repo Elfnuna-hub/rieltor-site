@@ -1,5 +1,6 @@
 const validatePropertyQuery = (req, res, next) => {
 	const {
+		city,
 		type,
 		rooms,
 		minPrice,
@@ -7,8 +8,7 @@ const validatePropertyQuery = (req, res, next) => {
 		minArea,
 		maxArea,
 		sort,
-		page,
-		limit
+		page
 	} = req.query
 
 	const allowedTypes = ['house', 'apartment', 'land', 'commercial']
@@ -16,6 +16,13 @@ const validatePropertyQuery = (req, res, next) => {
 	if (type !== undefined && !allowedTypes.includes(type)) {
 		return res.status(400).json({
 			message: 'Invalid type value',
+			status: 'error'
+		})
+	}
+
+	if (city !== undefined && (typeof city !== 'string' || city.trim() === '')) {
+		return res.status(400).json({
+			message: 'Invalid city value',
 			status: 'error'
 		})
 	}
