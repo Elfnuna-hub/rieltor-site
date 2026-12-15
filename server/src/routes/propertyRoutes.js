@@ -6,8 +6,20 @@ import validatePropertyQuery from '../middleware/validatePropertyQuery.js'
 const router = express.Router()
 
 router.get('/', validatePropertyQuery, async (req, res) => {
-	const { city, type, rooms, minPrice, maxPrice, minArea, maxArea, sort } =
-		req.query
+	const {
+		city,
+		type,
+		rooms,
+		minPrice,
+		maxPrice,
+		minArea,
+		maxArea,
+		sort,
+		page = '1'
+	} = req.query
+
+	const limit = 8
+	const skip = (Number(page) - 1) * limit
 
 	const roomConditions = []
 
@@ -35,33 +47,44 @@ router.get('/', validatePropertyQuery, async (req, res) => {
 		}
 	}
 
+	const where = {
+		...(city && { city }),
+		...(type && { type }),
+		...(roomConditions.length > 0 && {
+			OR: roomConditions
+		}),
+		...((minPrice !== undefined || maxPrice !== undefined) && {
+			price: {
+				...(minPrice !== undefined && { gte: Number(minPrice) }),
+				...(maxPrice !== undefined && { lte: Number(maxPrice) })
+			}
+		}),
+		...((minArea !== undefined || maxArea !== undefined) && {
+			area: {
+				...(minArea !== undefined && { gte: Number(minArea) }),
+				...(maxArea !== undefined && { lte: Number(maxArea) })
+			}
+		})
+	}
+
 	const properties = await prisma.property.findMany({
-		where: {
-			...(city && { city }),
-			...(type && { type }),
-			...(roomConditions.length > 0 && {
-				OR: roomConditions
-			}),
-			...((minPrice !== undefined || maxPrice !== undefined) && {
-				price: {
-					...(minPrice !== undefined && { gte: Number(minPrice) }),
-					...(maxPrice !== undefined && { lte: Number(maxPrice) })
-				}
-			}),
-			...((minArea !== undefined || maxArea !== undefined) && {
-				area: {
-					...(minArea !== undefined && { gte: Number(minArea) }),
-					...(maxArea !== undefined && { lte: Number(maxArea) })
-				}
-			})
-		},
+		skip,
+		take: limit,
+		where,
 		...(sort && {
 			orderBy: {
 				price: sort === 'price_asc' ? 'asc' : 'desc'
 			}
 		})
 	})
-	res.json(properties)
+
+	const total = await prisma.property.count({
+		where
+	})
+
+	const totalPages = Math.ceil(total / limit)
+
+	res.json({ properties, total, totalPages, currentPage: Number(page) })
 })
 
 router.get('/:id', validateId, async (req, res) => {
@@ -81,7 +104,7 @@ router.get('/:id', validateId, async (req, res) => {
 	res.json(property)
 })
 
-router.post('/', validateId, validateProperty, async (req, res) => {
+router.post('/', validateProperty, async (req, res) => {
 	const newProperty = await prisma.property.create({
 		data: {
 			title: req.body.title.trim(),

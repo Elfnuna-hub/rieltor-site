@@ -1,5 +1,15 @@
 const validatePropertyQuery = (req, res, next) => {
-	const { type, rooms, minPrice, maxPrice, minArea, maxArea, sort } = req.query
+	const {
+		type,
+		rooms,
+		minPrice,
+		maxPrice,
+		minArea,
+		maxArea,
+		sort,
+		page,
+		limit
+	} = req.query
 
 	const allowedTypes = ['house', 'apartment', 'land', 'commercial']
 
@@ -15,6 +25,26 @@ const validatePropertyQuery = (req, res, next) => {
 		maxPrice,
 		minArea,
 		maxArea
+	}
+
+	const paginationParams = { page }
+
+	for (const [key, value] of Object.entries(paginationParams)) {
+		if (value === undefined) continue
+
+		const number = Number(value)
+
+		if (
+			typeof value !== 'string' ||
+			value.trim() === '' ||
+			!Number.isInteger(number) ||
+			number < 1
+		) {
+			return res.status(400).json({
+				message: `Invalid ${key} value`,
+				status: 'error'
+			})
+		}
 	}
 
 	for (const [key, value] of Object.entries(numericParams)) {
