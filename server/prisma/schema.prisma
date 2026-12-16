@@ -17,5 +17,10 @@ model Property {
   rooms Int?
   city  String
 
+  description String? @db.Text
+  address     String?
+  latitude    Float?
+  longitude   Float?
+
   @@map("properties")
 }
