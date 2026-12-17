@@ -22,4 +22,15 @@ const optimizeImage = async (imageBuffer, propertyId, imageName) => {
 	return filePath
 }
 
+const deleteImageFile = async imagePath => {
+	try {
+		await fs.unlink(imagePath)
+	} catch (error) {
+		if (error.code !== 'ENOENT') {
+			throw error
+		}
+	}
+}
+
+export { deleteImageFile }
 export default optimizeImage

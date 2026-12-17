@@ -1,19 +1,19 @@
+import fs from 'fs/promises'
+import path from 'path'
 import prisma from '../config/prisma.js'
-import optimizeImage from '../services/imageService.js'
 
-const findPropertyById = async id => {
-	return await prisma.property.findUnique({
+const getPropertyById = async (req, res) => {
+	const { id } = req.params
+
+	const property = await prisma.property.findFirst({
 		where: {
-			id: Number(id)
+			id: Number(id),
+			status: 'ACTIVE'
 		},
 		include: {
 			images: true
 		}
 	})
-}
-
-const getPropertyById = async (req, res) => {
-	const property = await findPropertyById(req.params.id)
 
 	if (!property) {
 		return res.status(404).json({
@@ -71,25 +71,29 @@ const updateProperty = async (req, res) => {
 	}
 }
 
-const deleteProperty = async (req, res) => {
+const archiveProperty = async (req, res) => {
 	const { id } = req.params
 
 	try {
-		const deletedProperty = await prisma.property.delete({
+		const archivedProperty = await prisma.property.update({
 			where: {
 				id: Number(id)
+			},
+			data: {
+				status: 'ARCHIVED',
+				archivedAt: new Date()
 			}
 		})
 
 		res.json({
-			message: 'Property deleted successfully',
+			message: 'Property archived successfully',
 			status: 'success',
-			property: deletedProperty
+			property: archivedProperty
 		})
 	} catch (error) {
 		if (error.code === 'P2025') {
 			return res.status(404).json({
-				message: 'Id not found',
+				message: 'Property not found',
 				status: 'error'
 			})
 		}
@@ -98,8 +102,45 @@ const deleteProperty = async (req, res) => {
 	}
 }
 
-const uploadPhotos = async (req, res) => {
-	const property = await findPropertyById(req.params.id)
+const restoreProperty = async (req, res) => {
+	const { id } = req.params
+
+	try {
+		const restoredProperty = await prisma.property.update({
+			where: {
+				id: Number(id)
+			},
+			data: {
+				status: 'ACTIVE',
+				archivedAt: null
+			}
+		})
+
+		res.json({
+			message: 'Property restored successfully',
+			status: 'success',
+			property: restoredProperty
+		})
+	} catch (error) {
+		if (error.code === 'P2025') {
+			return res.status(404).json({
+				message: 'Property not found',
+				status: 'error'
+			})
+		}
+
+		throw error
+	}
+}
+
+const deleteProperty = async (req, res) => {
+	const { id } = req.params
+
+	const property = await prisma.property.findUnique({
+		where: {
+			id: Number(id)
+		}
+	})
 
 	if (!property) {
 		return res.status(404).json({
@@ -108,44 +149,31 @@ const uploadPhotos = async (req, res) => {
 		})
 	}
 
-	if (!req.files || req.files.length === 0) {
-		return res.status(400).json({
-			message: 'No images uploaded',
-			status: 'error'
-		})
-	}
-
-	const uploadedImages = await Promise.all(
-		req.files.map(async (file, index) => {
-			const imageName = `image-${Date.now()}-${index + 1}.webp`
-
-			const imagePath = await optimizeImage(file.buffer, property.id, imageName)
-
-			return {
-				url: `/${imagePath.replace(/\\/g, '/')}`,
-				publicId: imageName,
-				position: property.images.length + index
-			}
-		})
-	)
-
-	const savedImages = await prisma.propertyImage.createMany({
-		data: uploadedImages.map(image => ({
-			...image,
-			propertyId: property.id
-		}))
+	const deletedProperty = await prisma.property.delete({
+		where: {
+			id: property.id
+		}
 	})
-	res.status(201).json({
-		message: 'Images uploaded successfully',
+
+	const propertyDir = path.resolve('uploads', 'properties', String(property.id))
+
+	await fs.rm(propertyDir, {
+		recursive: true,
+		force: true
+	})
+
+	res.json({
+		message: 'Property deleted successfully',
 		status: 'success',
-		count: savedImages.count
+		property: deletedProperty
 	})
 }
 
 export {
+	archiveProperty,
 	createProperty,
 	deleteProperty,
 	getPropertyById,
-	updateProperty,
-	uploadPhotos
+	restoreProperty,
+	updateProperty
 }

@@ -1,11 +1,17 @@
 const validateId = (req, res, next) => {
-	const id = Number(req.params.id)
+	const ids = ['id', 'imageId']
 
-	if (!Number.isInteger(id) || id <= 0) {
-		return res.status(400).json({
-			message: 'Invalid ID',
-			status: 'error'
-		})
+	for (const param of ids) {
+		if (req.params[param] === undefined) continue
+
+		const id = Number(req.params[param])
+
+		if (!Number.isInteger(id) || id <= 0) {
+			return res.status(400).json({
+				message: `Invalid ${param}`,
+				status: 'error'
+			})
+		}
 	}
 
 	next()

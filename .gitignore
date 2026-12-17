@@ -37,3 +37,6 @@ lerna-debug.log*
 # Operating system files
 Thumbs.db
 Desktop.ini
+
+# Uploaded property images
+uploads/

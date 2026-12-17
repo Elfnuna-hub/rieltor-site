@@ -43,6 +43,7 @@ const getProperties = async (req, res) => {
 	}
 
 	const where = {
+		status: "ACTIVE",
 		...(city && { city }),
 		...(type && { type }),
 		...(roomConditions.length > 0 && {
