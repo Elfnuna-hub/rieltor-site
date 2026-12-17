@@ -1,11 +1,19 @@
 import prisma from '../config/prisma.js'
+import optimizeImage from '../services/imageService.js'
 
-const getPropertyById = async (req, res) => {
-	const property = await prisma.property.findUnique({
+const findPropertyById = async id => {
+	return await prisma.property.findUnique({
 		where: {
-			id: Number(req.params.id)
+			id: Number(id)
+		},
+		include: {
+			images: true
 		}
 	})
+}
+
+const getPropertyById = async (req, res) => {
+	const property = await findPropertyById(req.params.id)
 
 	if (!property) {
 		return res.status(404).json({
@@ -90,4 +98,54 @@ const deleteProperty = async (req, res) => {
 	}
 }
 
-export { createProperty, deleteProperty, getPropertyById, updateProperty }
+const uploadPhotos = async (req, res) => {
+	const property = await findPropertyById(req.params.id)
+
+	if (!property) {
+		return res.status(404).json({
+			message: 'Property not found',
+			status: 'error'
+		})
+	}
+
+	if (!req.files || req.files.length === 0) {
+		return res.status(400).json({
+			message: 'No images uploaded',
+			status: 'error'
+		})
+	}
+
+	const uploadedImages = await Promise.all(
+		req.files.map(async (file, index) => {
+			const imageName = `image-${Date.now()}-${index + 1}.webp`
+
+			const imagePath = await optimizeImage(file.buffer, property.id, imageName)
+
+			return {
+				url: `/${imagePath.replace(/\\/g, '/')}`,
+				publicId: imageName,
+				position: property.images.length + index
+			}
+		})
+	)
+
+	const savedImages = await prisma.propertyImage.createMany({
+		data: uploadedImages.map(image => ({
+			...image,
+			propertyId: property.id
+		}))
+	})
+	res.status(201).json({
+		message: 'Images uploaded successfully',
+		status: 'success',
+		count: savedImages.count
+	})
+}
+
+export {
+	createProperty,
+	deleteProperty,
+	getPropertyById,
+	updateProperty,
+	uploadPhotos
+}

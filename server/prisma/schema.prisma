@@ -22,5 +22,23 @@ model Property {
   latitude    Float?
   longitude   Float?
 
+  images PropertyImage[]
+
+  status     String    @default("ACTIVE") @db.VarChar(20)
+  archivedAt DateTime?
+
   @@map("properties")
+}
+
+model PropertyImage {
+  id         Int      @id @default(autoincrement())
+  url        String
+  publicId   String
+  position   Int      @default(0)
+  propertyId Int
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+
+  @@index([propertyId])
+  @@map("property_images")
 }
