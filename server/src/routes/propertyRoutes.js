@@ -13,6 +13,7 @@ import {
 } from '../controllers/propertyImageController.js'
 import { getProperties } from '../controllers/propertyQueryController.js'
 import upload from '../middleware/upload.js'
+import uploadError from '../middleware/uploadError.js'
 import validateId from '../middleware/validateId.js'
 import validateProperty from '../middleware/validateProperty.js'
 import validatePropertyQuery from '../middleware/validatePropertyQuery.js'
@@ -34,7 +35,13 @@ router.patch('/:id/archive', validateId, archiveProperty)
 router.delete('/:id', validateId, deleteProperty)
 
 // Card Images
-router.post('/:id/images', validateId, upload.array('images', 10), uploadPhotos)
+router.post(
+	'/:id/images',
+	validateId,
+	upload.array('images', 10),
+	uploadPhotos,
+	uploadError
+)
 router.delete('/:id/images/:imageId', validateId, deletePropertyImage)
 
 export default router

@@ -1,7 +1,23 @@
 const validateProperty = (req, res, next) => {
 	const data = req.body
 
-	const allowedFields = ['title', 'type', 'price', 'city', 'area', 'rooms']
+	if (!data || typeof data !== 'object' || Array.isArray(data)) {
+		return res.status(400).json({
+			message: 'Invalid request body',
+			status: 'error'
+		})
+	}
+
+	const allowedFields = [
+		'title',
+		'type',
+		'price',
+		'city',
+		'area',
+		'rooms',
+		'description',
+		'address'
+	]
 
 	if (req.method === 'POST') {
 		const requiredFields = ['title', 'type', 'price', 'city']
@@ -100,6 +116,28 @@ const validateProperty = (req, res, next) => {
 	if (!isValidCity) {
 		return res.status(400).json({
 			message: 'Invalid city data',
+			status: 'error'
+		})
+	}
+
+	const isValidDescription =
+		!('description' in data) || typeof data.description === 'string'
+
+	if (!isValidDescription) {
+		return res.status(400).json({
+			message: 'Invalid description data',
+			status: 'error'
+		})
+	}
+
+	const isValidAddress =
+		!('address' in data) ||
+		data.address === null ||
+		typeof data.address === 'string'
+
+	if (!isValidAddress) {
+		return res.status(400).json({
+			message: 'Invalid address data',
 			status: 'error'
 		})
 	}

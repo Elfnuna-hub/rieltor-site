@@ -1,5 +1,9 @@
-const errorHandler = (err, req, res, _next) => {
+const errorHandler = (err, req, res, next) => {
 	console.error(err)
+
+	if (res.headersSent) {
+		return next(err)
+	}
 
 	if (err.type === 'entity.parse.failed') {
 		return res.status(400).json({

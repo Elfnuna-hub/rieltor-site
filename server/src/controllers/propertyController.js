@@ -33,7 +33,9 @@ const createProperty = async (req, res) => {
 			price: req.body.price,
 			area: req.body.area,
 			rooms: req.body.rooms,
-			city: req.body.city.trim()
+			city: req.body.city.trim(),
+			description: req.body.description,
+			address: req.body.address?.trim() || null
 		}
 	})
 
@@ -47,7 +49,10 @@ const updateProperty = async (req, res) => {
 	const updateData = {
 		...data,
 		...(typeof data.title === 'string' && { title: data.title.trim() }),
-		...(typeof data.city === 'string' && { city: data.city.trim() })
+		...(typeof data.city === 'string' && { city: data.city.trim() }),
+		...('address' in data && {
+			address: data.address?.trim() || null
+		})
 	}
 
 	try {

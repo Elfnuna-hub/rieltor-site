@@ -9,7 +9,10 @@ const upload = multer({
 	},
 	fileFilter: (req, file, callback) => {
 		if (!allowedFormats.includes(file.mimetype)) {
-			return callback(new Error('Invalid file format'))
+			const error = new Error('Invalid file format')
+			error.code = 'INVALID_FILE_FORMAT'
+
+			return callback(error)
 		}
 
 		callback(null, true)

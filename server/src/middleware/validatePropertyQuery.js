@@ -44,7 +44,7 @@ const validatePropertyQuery = (req, res, next) => {
 		if (
 			typeof value !== 'string' ||
 			value.trim() === '' ||
-			!Number.isInteger(number) ||
+			!Number.isSafeInteger(number) ||
 			number < 1
 		) {
 			return res.status(400).json({
