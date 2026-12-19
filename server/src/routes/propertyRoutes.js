@@ -9,6 +9,7 @@ import {
 } from '../controllers/propertyController.js'
 import {
 	deletePropertyImage,
+	reorderPropertyImages,
 	uploadPhotos
 } from '../controllers/propertyImageController.js'
 import { getProperties } from '../controllers/propertyQueryController.js'
@@ -42,6 +43,9 @@ router.post(
 	uploadPhotos,
 	uploadError
 )
+
+router.patch('/:id/images/reorder', validateId, reorderPropertyImages)
+
 router.delete('/:id/images/:imageId', validateId, deletePropertyImage)
 
 export default router

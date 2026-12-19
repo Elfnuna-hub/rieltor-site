@@ -38,7 +38,10 @@ const uploadPhotos = async (req, res) => {
 			return {
 				url: `/${imagePath.replace(/\\/g, '/')}`,
 				publicId: imageName,
-				position: property.images.length + index,
+				position:
+					Math.max(...property.images.map(image => image.position), -1) +
+					1 +
+					index,
 				imagePath
 			}
 		})
@@ -128,4 +131,74 @@ const deletePropertyImage = async (req, res) => {
 	})
 }
 
-export { deletePropertyImage, uploadPhotos }
+const reorderPropertyImages = async (req, res) => {
+	const { id } = req.params
+	const { imageIds } = req.body
+
+	if (
+		!Array.isArray(imageIds) ||
+		imageIds.some(imageId => !Number.isInteger(imageId) || imageId <= 0) ||
+		new Set(imageIds).size !== imageIds.length
+	) {
+		return res.status(400).json({
+			message: 'Invalid image IDs',
+			status: 'error'
+		})
+	}
+
+	const property = await prisma.property.findUnique({
+		where: {
+			id: Number(id)
+		},
+		include: {
+			images: true
+		}
+	})
+
+	if (!property) {
+		return res.status(404).json({
+			message: 'Property not found',
+			status: 'error'
+		})
+	}
+
+	const currentImageIds = property.images.map(image => image.id)
+
+	if (
+		imageIds.length !== currentImageIds.length ||
+		!imageIds.every(imageId => currentImageIds.includes(imageId))
+	) {
+		return res.status(400).json({
+			message: 'Image IDs must include all images belonging to this property',
+			status: 'error'
+		})
+	}
+
+	const temporaryOffset =
+		Math.max(...property.images.map(image => image.position), -1) +
+		property.images.length +
+		1
+
+	await prisma.$transaction([
+		...imageIds.map((imageId, index) =>
+			prisma.propertyImage.update({
+				where: { id: imageId },
+				data: { position: temporaryOffset + index }
+			})
+		),
+
+		...imageIds.map((imageId, index) =>
+			prisma.propertyImage.update({
+				where: { id: imageId },
+				data: { position: index }
+			})
+		)
+	])
+
+	res.json({
+		message: 'Images reordered successfully',
+		status: 'success'
+	})
+}
+
+export { deletePropertyImage, reorderPropertyImages, uploadPhotos }

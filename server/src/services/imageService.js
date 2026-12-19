@@ -3,11 +3,37 @@ import path from 'path'
 import sharp from 'sharp'
 
 const optimizeImage = async (imageBuffer, propertyId, imageName) => {
+	let metadata
+
+	try {
+		metadata = await sharp(imageBuffer, {
+			limitInputPixels: 60_000_000
+		}).metadata()
+	} catch {
+		const error = new Error(
+			'Invalid image or image dimensions exceed the allowed limit'
+		)
+		error.code = 'INVALID_FILE_FORMAT'
+		throw error
+	}
+
+	const allowedFormats = ['jpeg', 'png', 'webp']
+
+	if (!allowedFormats.includes(metadata.format)) {
+		const error = new Error(
+			'Invalid image or image dimensions exceed the allowed limit'
+		)
+		error.code = 'INVALID_FILE_FORMAT'
+		throw error
+	}
+
 	const uploadDir = path.join('uploads', 'properties', String(propertyId))
 	await fs.mkdir(uploadDir, { recursive: true })
 	const filePath = path.join(uploadDir, imageName)
 
-	await sharp(imageBuffer)
+	await sharp(imageBuffer, {
+		limitInputPixels: 60_000_000
+	})
 		.resize({
 			width: 1920,
 			height: 1920,

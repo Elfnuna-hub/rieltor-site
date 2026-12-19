@@ -11,7 +11,11 @@ const getPropertyById = async (req, res) => {
 			status: 'ACTIVE'
 		},
 		include: {
-			images: true
+			images: {
+				orderBy: {
+					position: 'asc'
+				}
+			}
 		}
 	})
 
@@ -162,15 +166,27 @@ const deleteProperty = async (req, res) => {
 
 	const propertyDir = path.resolve('uploads', 'properties', String(property.id))
 
-	await fs.rm(propertyDir, {
-		recursive: true,
-		force: true
-	})
+	let imagesDeleted = true
+
+	try {
+		await fs.rm(propertyDir, {
+			recursive: true,
+			force: true
+		})
+	} catch (error) {
+		imagesDeleted = false
+
+		console.error(`Failed to delete images for property ${property.id}:`, error)
+	}
 
 	res.json({
 		message: 'Property deleted successfully',
 		status: 'success',
-		property: deletedProperty
+		property: deletedProperty,
+		imagesDeleted,
+		...(!imagesDeleted && {
+			warning: 'Property was deleted, but its image files could not be removed'
+		})
 	})
 }
 

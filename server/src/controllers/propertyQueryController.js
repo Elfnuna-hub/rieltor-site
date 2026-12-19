@@ -67,6 +67,13 @@ const getProperties = async (req, res) => {
 		skip,
 		take: limit,
 		where,
+		include: {
+			images: {
+				orderBy: {
+					position: 'asc'
+				}
+			}
+		},
 		orderBy: sort
 			? [{ price: sort === 'price_asc' ? 'asc' : 'desc' }, { id: 'asc' }]
 			: { id: 'asc' }
