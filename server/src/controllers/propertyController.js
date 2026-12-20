@@ -1,6 +1,6 @@
 import fs from 'fs/promises'
-import path from 'path'
 import prisma from '../config/prisma.js'
+import { getPropertyUploadDir } from '../config/uploadPaths.js'
 
 const getPropertyById = async (req, res) => {
 	const { id } = req.params
@@ -144,28 +144,35 @@ const restoreProperty = async (req, res) => {
 
 const deleteProperty = async (req, res) => {
 	const { id } = req.params
+	const propertyId = Number(id)
 
-	const property = await prisma.property.findUnique({
-		where: {
-			id: Number(id)
-		}
+	const deletedProperty = await prisma.$transaction(async tx => {
+		await tx.$queryRaw`
+      SELECT id
+      FROM properties
+      WHERE id = ${propertyId}
+      FOR UPDATE
+    `
+
+		const property = await tx.property.findUnique({
+			where: { id: propertyId }
+		})
+
+		if (!property) return null
+
+		return tx.property.delete({
+			where: { id: propertyId }
+		})
 	})
 
-	if (!property) {
+	if (!deletedProperty) {
 		return res.status(404).json({
 			message: 'Property not found',
 			status: 'error'
 		})
 	}
 
-	const deletedProperty = await prisma.property.delete({
-		where: {
-			id: property.id
-		}
-	})
-
-	const propertyDir = path.resolve('uploads', 'properties', String(property.id))
-
+	const propertyDir = getPropertyUploadDir(propertyId)
 	let imagesDeleted = true
 
 	try {
@@ -175,8 +182,7 @@ const deleteProperty = async (req, res) => {
 		})
 	} catch (error) {
 		imagesDeleted = false
-
-		console.error(`Failed to delete images for property ${property.id}:`, error)
+		console.error(`Failed to delete images for property ${propertyId}:`, error)
 	}
 
 	res.json({

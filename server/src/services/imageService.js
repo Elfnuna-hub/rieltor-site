@@ -1,6 +1,7 @@
 import fs from 'fs/promises'
 import path from 'path'
 import sharp from 'sharp'
+import { getPropertyUploadDir } from '../config/uploadPaths.js'
 
 const optimizeImage = async (imageBuffer, propertyId, imageName) => {
 	let metadata
@@ -27,24 +28,36 @@ const optimizeImage = async (imageBuffer, propertyId, imageName) => {
 		throw error
 	}
 
-	const uploadDir = path.join('uploads', 'properties', String(propertyId))
+	const uploadDir = getPropertyUploadDir(propertyId)
 	await fs.mkdir(uploadDir, { recursive: true })
 	const filePath = path.join(uploadDir, imageName)
 
-	await sharp(imageBuffer, {
-		limitInputPixels: 60_000_000
-	})
-		.resize({
-			width: 1920,
-			height: 1920,
-			fit: 'inside',
-			withoutEnlargement: true
-		})
-		.webp({
-			quality: 80
-		})
-		.toFile(filePath)
+	let optimizedBuffer
 
+	try {
+		optimizedBuffer = await sharp(imageBuffer, {
+			limitInputPixels: 60_000_000
+		})
+			.rotate()
+			.resize({
+				width: 1920,
+				height: 1920,
+				fit: 'inside',
+				withoutEnlargement: true
+			})
+			.webp({
+				quality: 80
+			})
+			.toBuffer()
+	} catch {
+		const error = new Error(
+			'Invalid image or image dimensions exceed the allowed limit'
+		)
+		error.code = 'INVALID_FILE_FORMAT'
+		throw error
+	}
+
+	await fs.writeFile(filePath, optimizedBuffer)
 	return filePath
 }
 
